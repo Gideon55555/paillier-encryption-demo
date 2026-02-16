@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Segoe UI Semibold", "Segoe UI", system-ui, -apple-system, "Segoe UI Variable", "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  --card-main: 0 0% 7%;
+  --card: 0 0% 12%;
+  --border: 240 5% 16% / 0.7;
+  --radius: 0.75rem;
+  --foreground: 0 0% 98%;
+  --muted-foreground: 0 0% 64%;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: hsl(var(--muted-foreground));
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: hsl(var(--border));
+  }
+}
+
+@layer utilities {
+  .bg-card-main {
+    background-color: hsl(var(--card-main));
+  }
+
+  .bg-card {
+    background-color: hsl(var(--card));
+  }
+
+  .bg-card\/50 {
+    background-color: hsl(var(--card) / 0.5);
+  }
+
+  .text-foreground {
+    color: hsl(var(--foreground));
+  }
+
+  .text-muted-foreground {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .border-border {
+    border-color: hsl(var(--border));
+  }
+
+  .rounded-lg {
+    border-radius: var(--radius);
+  }
+}
